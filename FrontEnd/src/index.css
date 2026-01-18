@@ -40,13 +40,13 @@
     --sky-blue: 199 89% 48%;
     --sky-blue-light: 199 89% 95%;
     --sky-blue-glow: 199 89% 60%;
-    
+
     --soft-orange: 24 95% 66%;
     --soft-orange-light: 24 95% 95%;
-    
+
     --success: 142 76% 45%;
     --success-light: 142 76% 95%;
-    
+
     --warning: 45 93% 58%;
     --warning-light: 45 93% 95%;
 
@@ -120,24 +120,35 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply text-foreground antialiased;
     font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #6bb2e2 0%, #60b3eb 100%);
+    min-height: 100vh;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  .dark body {
+    background: linear-gradient(135deg, #394155 0%, #071833 100%);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: 'Plus Jakarta Sans', sans-serif;
   }
 }
 
 @layer utilities {
   .glass-card {
-    @apply bg-card/80 backdrop-blur-xl border border-white/20;
-    box-shadow: var(--shadow-md);
+    @apply bg-white/10 dark:bg-black/10 backdrop-blur-md border border-white/20 dark:border-white/10;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
   }
 
   .weather-card {
-    @apply bg-card rounded-2xl border border-border/50;
-    box-shadow: var(--shadow-md);
+    @apply bg-white/50 dark:bg-black/50 backdrop-blur-md border border-white/30 dark:border-white/10 rounded-2xl;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
@@ -183,12 +194,26 @@
   }
 
   @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
   }
 
   @keyframes pulse-slow {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.7; }
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.7;
+    }
   }
 }

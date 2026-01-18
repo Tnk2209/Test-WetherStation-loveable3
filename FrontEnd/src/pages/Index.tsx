@@ -37,16 +37,16 @@ const forecastData = [
 
 const Index = () => {
   return (
-    <div className="min-h-screen flex bg-background">
+    <div className="min-h-screen flex">
       <Sidebar />
 
       <main className="flex-1 p-4 md:p-8 overflow-auto mb-16 md:mb-0">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-2xl font-bold font-display text-foreground">
+          <h1 className="text-2xl font-bold font-display text-white">
             แดชบอร์ดสถานีตรวจวัดอากาศ
           </h1>
-          <p className="text-muted-foreground mt-1">
+          <p className="text-muted-foreground mt-1 text-white-700">
             การตรวจสอบเซ็นเซอร์ IoT แบบเรียลไทม์
           </p>
         </div>

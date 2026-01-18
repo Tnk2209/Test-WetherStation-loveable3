@@ -30,7 +30,7 @@ export const Sidebar = () => {
   const { theme, setTheme } = useTheme();
 
   return (
-    <aside className="fixed bottom-0 left-0 w-full h-16 md:relative md:w-20 md:h-auto bg-card border-t md:border-t-0 md:border-r border-border/50 flex flex-row md:flex-col items-center justify-around md:justify-start py-2 md:py-6 gap-1 md:gap-2 z-50 shadow-lg md:shadow-none">
+    <aside className="fixed bottom-0 left-0 w-full h-16 md:relative md:w-20 md:h-auto bg-white/10 dark:bg-black/10 backdrop-blur-md border-t md:border-t-0 md:border-r border-white/20 dark:border-white/10 flex flex-row md:flex-col items-center justify-around md:justify-start py-2 md:py-6 gap-1 md:gap-2 z-50 shadow-lg md:shadow-none">
       {/* Logo */}
       <div className="hidden md:flex w-12 h-12 rounded-2xl gradient-sky items-center justify-center mb-6 shadow-glow">
         <CloudSun className="w-6 h-6 text-primary-foreground" />
