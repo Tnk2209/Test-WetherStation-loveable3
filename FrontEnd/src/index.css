@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 220 20% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    --primary: 199 89% 48%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 15% 95%;
+    --secondary-foreground: 220 20% 20%;
+
+    --muted: 210 15% 92%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 24 95% 66%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 15% 90%;
+    --input: 210 15% 90%;
+    --ring: 199 89% 48%;
+
+    --radius: 1rem;
+
+    /* Custom weather dashboard tokens */
+    --sky-blue: 199 89% 48%;
+    --sky-blue-light: 199 89% 95%;
+    --sky-blue-glow: 199 89% 60%;
+    
+    --soft-orange: 24 95% 66%;
+    --soft-orange-light: 24 95% 95%;
+    
+    --success: 142 76% 45%;
+    --success-light: 142 76% 95%;
+    
+    --warning: 45 93% 58%;
+    --warning-light: 45 93% 95%;
+
+    --chart-humidity: 199 89% 48%;
+    --chart-pressure: 24 95% 66%;
+    --chart-temperature: 0 84% 60%;
+
+    --shadow-sm: 0 2px 8px -2px hsl(220 20% 10% / 0.05);
+    --shadow-md: 0 8px 24px -8px hsl(220 20% 10% / 0.08);
+    --shadow-lg: 0 16px 48px -12px hsl(220 20% 10% / 0.12);
+    --shadow-glow: 0 8px 32px -8px hsl(var(--primary) / 0.25);
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 10% 45%;
+    --sidebar-primary: 199 89% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 15% 95%;
+    --sidebar-accent-foreground: 220 20% 20%;
+    --sidebar-border: 210 15% 92%;
+    --sidebar-ring: 199 89% 48%;
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 210 20% 98%;
+
+    --card: 220 20% 12%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 220 20% 12%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 199 89% 55%;
+    --primary-foreground: 220 20% 8%;
+
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 220 15% 20%;
+    --muted-foreground: 210 10% 60%;
+
+    --accent: 24 95% 66%;
+    --accent-foreground: 220 20% 8%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 199 89% 55%;
+
+    --sky-blue-light: 199 50% 20%;
+    --soft-orange-light: 24 50% 20%;
+    --success-light: 142 40% 20%;
+    --warning-light: 45 50% 20%;
+
+    --sidebar-background: 220 20% 10%;
+    --sidebar-foreground: 210 10% 60%;
+    --sidebar-primary: 199 89% 55%;
+    --sidebar-primary-foreground: 220 20% 8%;
+    --sidebar-accent: 220 15% 18%;
+    --sidebar-accent-foreground: 210 20% 90%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 199 89% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-white/20;
+    box-shadow: var(--shadow-md);
+  }
+
+  .weather-card {
+    @apply bg-card rounded-2xl border border-border/50;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .weather-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+
+  .stat-value {
+    @apply text-4xl font-bold tracking-tight;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .stat-label {
+    @apply text-sm font-medium text-muted-foreground;
+  }
+
+  .gradient-sky {
+    background: linear-gradient(135deg, hsl(var(--sky-blue)) 0%, hsl(var(--sky-blue-glow)) 100%);
+  }
+
+  .gradient-orange {
+    background: linear-gradient(135deg, hsl(var(--soft-orange)) 0%, hsl(24 95% 75%) 100%);
+  }
+
+  .text-gradient-sky {
+    background: linear-gradient(135deg, hsl(var(--sky-blue)) 0%, hsl(var(--sky-blue-glow)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .icon-glow {
+    filter: drop-shadow(0 4px 12px hsl(var(--soft-orange) / 0.4));
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+}
